@@ -2,6 +2,7 @@
 
 ## 1.0.0 - 25/12/2026
 
+- Correction : une ville de plus de 50 caractères une fois mise en forme ne bloque plus l'enregistrement de la fiche
 - Version initiale : remplit le dictionnaire des codes postaux de Dolibarr pour la zone euro et la Suisse
 - Codes déjà présents complétés (département, code INSEE) et corrigés, doublons désactivés, ajouts manuels gardés
 - Mise à jour en ligne pays par pays, ou en déposant le fichier du pays

@@ -32,7 +32,7 @@ Remplit et met à jour le dictionnaire des codes postaux de Dolibarr, sans aucun
 - Mise à jour en ligne, ou en déposant le fichier du pays
 - Saisie automatique : le code postal donne la ville, et la ville donne le code postal
 - Présentation des villes : majuscules, séparateur, apostrophe, Saint ou St, accents
-- Présentation appliquée aussi aux fiches déjà enregistrées (tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources, comptes bancaires)
+- Présentation appliquée à l'enregistrement des tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources et comptes bancaires
 
 Données : Licence Ouverte (France) et [GeoNames](https://www.geonames.org), licence CC BY 4.0.
 

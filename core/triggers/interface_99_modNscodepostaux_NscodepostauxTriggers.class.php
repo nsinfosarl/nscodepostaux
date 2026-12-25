@@ -71,7 +71,8 @@ class InterfaceNscodepostauxTriggers extends DolibarrTriggers
 		dol_include_once('/nscodepostaux/class/nscodepostauxservice.class.php');
 		$service = new NsCodePostauxService($this->db);
 		$town = $service->townFor((string) $obj->zip, (string) $obj->town, (int) $obj->country_id);
-		if ($town === '' || $town === (string) $obj->town) {
+		// Colonne de 50 caractères dans la plupart des tables : une ville trop longue une fois mise en forme reste comme saisie
+		if ($town === '' || $town === (string) $obj->town || dol_strlen($town) > 50) {
 			return 0;
 		}
 		if (!$this->db->query("UPDATE ".$this->db->prefix().$table." SET ".$column." = '".$this->db->escape($town)."' WHERE rowid = ".((int) $object->id))) {
