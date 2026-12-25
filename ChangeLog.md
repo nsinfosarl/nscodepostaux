@@ -6,5 +6,6 @@
 - Codes déjà présents complétés (département, code INSEE) et corrigés, doublons désactivés, ajouts manuels gardés
 - Mise à jour en ligne pays par pays, ou en déposant le fichier du pays
 - Présentation des villes au choix : majuscules, séparateur, apostrophe, Saint ou St, accents
-- Présentation appliquée aussi aux tiers, contacts, adhérents et utilisateurs enregistrés
+- Changement de présentation appliqué aussitôt au dictionnaire, donc aux villes proposées pendant la saisie
+- Présentation appliquée aussi aux fiches enregistrées : tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources et comptes bancaires
 - Framework NSINFO intégré : aucun autre module n'est nécessaire

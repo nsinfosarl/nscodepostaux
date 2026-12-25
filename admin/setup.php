@@ -43,7 +43,7 @@ require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.formother.class.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/html.form.class.php';
 dol_include_once('/nscodepostaux/lib/nscodepostaux.lib.php');
-dol_include_once('/nscodepostaux/class/nscodepostauxformat.class.php');
+dol_include_once('/nscodepostaux/class/nscodepostauxservice.class.php');
 dol_include_once('/nscodepostaux/framework/lib/nscodepostauxfw.lib.php');
 
 // Traductions
@@ -137,8 +137,35 @@ foreach (array("SAINT-REMY-EN-L'EAU", "L'Haÿ-les-Roses", 'Le Kremlin-Bicêtre',
 }
 print '</ul></div></div>';
 nscodepostauxfw_nsinfoVerticalTabsEnd();
-// L'aperçu se relit après chaque réglage enregistré
-print '<script'.(function_exists('getNonce') ? ' nonce="'.getNonce().'"' : '').'>jQuery(document).ajaxComplete(function (event, xhr, settings) { if (String(settings.url).indexOf("nscppreview") < 0) { jQuery("#nscp-preview").load("'.dol_escape_js($_SERVER['PHP_SELF']).'?nscppreview=1 #nscp-preview > ul"); } });</script>';
+// Après chaque réglage enregistré : l'aperçu se relit et le dictionnaire prend la nouvelle présentation
+print '<div class="nscp-section" data-with="format"><p id="nscp-apply" class="opacitymedium" role="status" data-url="'.dol_buildpath('/nscodepostaux/ajax/update.php', 1).'" data-token="'.currentToken().'" data-working="'.dol_escape_htmltag($langs->transnoentitiesnoconv('CpReformatting')).'" data-error="'.dol_escape_htmltag($langs->transnoentitiesnoconv('CpErrorAnswer')).'"></p></div>';
+print '<script'.(function_exists('getNonce') ? ' nonce="'.getNonce().'"' : '').'>
+jQuery(function ($) {
+	var zone = $("#nscp-apply"), running = false, again = false, last = "";
+	function apply() {
+		if (running) { again = true; return; }
+		running = true;
+		zone.text(zone.data("working"));
+		$.ajax({url: zone.data("url"), method: "POST", dataType: "json", global: false, data: {token: zone.attr("data-token"), format: 1}}).done(function (answer) {
+			// Rien de plus à changer : le dernier résultat reste affiché
+			zone.text(answer.message ? (answer.ok ? "✔ " : "✖ ") + answer.message : last);
+			last = zone.text();
+		}).fail(function () {
+			zone.text("✖ " + zone.data("error"));
+		}).always(function () {
+			running = false;
+			if (again) { again = false; apply(); }
+		});
+	}
+	$(document).ajaxComplete(function (event, xhr, settings) {
+		if (String(settings.url).indexOf("nscppreview") < 0) {
+			$("#nscp-preview").load("'.dol_escape_js($_SERVER['PHP_SELF']).'?nscppreview=1 #nscp-preview > ul");
+			apply();
+		}
+	});
+	'.(getDolGlobalString('NSCODEPOSTAUX_APPLIED') !== NsCodePostauxService::formatSignature() ? 'apply();' : '').'
+});
+</script>';
 // Le dernier sous-onglet ouvert est retenu
 print '<script'.(function_exists('getNonce') ? ' nonce="'.getNonce().'"' : '').'>
 jQuery(function ($) {

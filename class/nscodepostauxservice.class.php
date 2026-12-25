@@ -492,6 +492,84 @@ class NsCodePostauxService
 	}
 
 	/**
+	 * Empreinte des réglages de présentation : change dès qu'un réglage change
+	 *
+	 * @return	string
+	 */
+	public static function formatSignature()
+	{
+		$values = array(getDolGlobalInt('NSCODEPOSTAUX_NOACCENT'));
+		foreach (array_keys(NsCodePostauxFormat::choices()) as $name) {
+			$values[] = NsCodePostauxFormat::option($name);
+		}
+
+		return implode(',', $values);
+	}
+
+	/**
+	 * Applique la présentation choisie aux villes déjà dans le dictionnaire, si elle a changé
+	 *
+	 * @return	int		Nombre de villes modifiées, -1 si erreur
+	 */
+	public function reformat()
+	{
+		$signature = self::formatSignature();
+		if (getDolGlobalString('NSCODEPOSTAUX_APPLIED') === $signature) {
+			return 0;
+		}
+		$changes = array();
+		$resql = $this->db->query("SELECT z.rowid, z.town, c.code FROM ".$this->table." as z LEFT JOIN ".$this->db->prefix()."c_country as c ON c.rowid = z.fk_pays");
+		if (!$resql) {
+			$this->error = $this->db->lasterror();
+			return -1;
+		}
+		while ($obj = $this->db->fetch_object($resql)) {
+			$town = NsCodePostauxFormat::town((string) $obj->town, (string) $obj->code);
+			if ($town !== '' && $town !== (string) $obj->town) {
+				$changes[(int) $obj->rowid] = $town;
+			}
+		}
+		$count = 0;
+		foreach (array_chunk($changes, 500, true) as $chunk) {
+			if ($this->rename($chunk)) {
+				$count += count($chunk);
+				continue;
+			}
+			// Deux lignes du lot auraient le même nom : une par une, le doublon garde le sien
+			foreach ($chunk as $id => $town) {
+				if ($this->rename(array($id => $town))) {
+					$count++;
+				} elseif ($this->db->lasterrno() != 'DB_ERROR_RECORD_ALREADY_EXISTS') {
+					$this->error = $this->db->lasterror();
+					return -1;
+				}
+			}
+		}
+		require_once DOL_DOCUMENT_ROOT.'/core/lib/admin.lib.php';
+		dolibarr_set_const($this->db, 'NSCODEPOSTAUX_APPLIED', $signature, 'chaine', 0, '', 0);
+
+		return $count;
+	}
+
+	/**
+	 * Renomme des villes du dictionnaire en une requête
+	 *
+	 * @param	array<int,string>	$towns	Ligne => nom
+	 * @return	bool
+	 */
+	private function rename($towns)
+	{
+		$town = '';
+		$upper = '';
+		foreach ($towns as $id => $name) {
+			$town .= " WHEN ".((int) $id)." THEN '".$this->db->escape($name)."'";
+			$upper .= " WHEN ".((int) $id)." THEN '".$this->db->escape(mb_strtoupper(NsCodePostauxFormat::unaccent($name), 'UTF-8'))."'";
+		}
+
+		return (bool) $this->db->query("UPDATE ".$this->table." SET town = CASE rowid".$town." END, town_up = CASE rowid".$upper." END WHERE rowid IN (".$this->db->sanitize(implode(',', array_keys($towns))).")", 1);
+	}
+
+	/**
 	 * Nom à enregistrer pour une ville saisie : celui du dictionnaire si la ville y est, sinon la saisie mise en forme
 	 *
 	 * @param	string	$zip		Code postal

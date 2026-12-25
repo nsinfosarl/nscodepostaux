@@ -46,7 +46,7 @@ if (!$res) {
 dol_include_once('/nscodepostaux/class/nscodepostauxservice.class.php');
 
 $langs->loadLangs(array('dict', 'nscodepostaux@nscodepostaux'));
-if (!isModEnabled('nscodepostaux') || $user->socid > 0 || !$user->hasRight('nscodepostaux', 'ziptown', 'write')) {
+if (!isModEnabled('nscodepostaux') || $user->socid > 0 || (!$user->hasRight('nscodepostaux', 'ziptown', 'write') && !$user->admin)) {
 	httponly_accessforbidden();
 }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || GETPOST('token', 'alpha') === '' || !in_array(GETPOST('token', 'alpha'), array(currentToken(), newToken()), true)) {
@@ -56,6 +56,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || GETPOST('token', 'alpha') === '' ||
 session_write_close();
 
 $service = new NsCodePostauxService($db);
+if (GETPOSTINT('format')) {
+	$count = $service->reformat();
+	top_httphead('application/json');
+	print json_encode(array('ok' => $count >= 0, 'message' => $count < 0 ? $service->error : ($count ? $langs->transnoentitiesnoconv('CpReformatted', $count) : '')));
+	$db->close();
+	exit;
+}
 $log = $service->update(GETPOST('country', 'aZ09'), $user);
 top_httphead('application/json');
 print json_encode(array('ok' => $log !== null, 'message' => $log ? $langs->transnoentitiesnoconv('CpResult', $log->nb_added, $log->nb_updated, $log->nb_disabled) : $service->error));

@@ -18,7 +18,7 @@
 /**
  * \file        core/triggers/interface_99_modNscodepostaux_NscodepostauxTriggers.class.php
  * \ingroup     nscodepostaux
- * \brief       Met en forme la ville des fiches enregistrées : tiers, contacts, adhérents et utilisateurs
+ * \brief       Met en forme la ville des fiches enregistrées : tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources et comptes bancaires
  */
 
 require_once DOL_DOCUMENT_ROOT.'/core/triggers/dolibarrtriggers.class.php';
@@ -37,7 +37,7 @@ class InterfaceNscodepostauxTriggers extends DolibarrTriggers
 	{
 		parent::__construct($db);
 		$this->family = 'NS INFO';
-		$this->description = 'Met en forme la ville des tiers, contacts, adhérents et utilisateurs enregistrés';
+		$this->description = 'Met en forme la ville des tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources et comptes bancaires enregistrés';
 		$this->version = self::VERSIONS['prod'];
 		$this->picto = 'nscodepostaux@nscodepostaux';
 	}
@@ -54,13 +54,16 @@ class InterfaceNscodepostauxTriggers extends DolibarrTriggers
 	 */
 	public function runTrigger($action, $object, User $user, Translate $langs, Conf $conf)
 	{
-		// Évènement => table et colonne du pays
-		$targets = array('COMPANY' => array('societe', 'fk_pays'), 'CONTACT' => array('socpeople', 'fk_pays'), 'MEMBER' => array('adherent', 'country'), 'USER' => array('user', 'fk_country'));
-		if (!isModEnabled('nscodepostaux') || !getDolGlobalInt('NSCODEPOSTAUX_RECORDS') || !preg_match('/^(COMPANY|CONTACT|MEMBER|USER)_(CREATE|MODIFY)$/', $action, $reg) || empty($object->id)) {
+		// Évènement => table, colonnes du code postal, de la ville et du pays
+		$targets = array(
+			'COMPANY' => array('societe', 'zip', 'town', 'fk_pays'), 'CONTACT' => array('socpeople', 'zip', 'town', 'fk_pays'), 'MEMBER' => array('adherent', 'zip', 'town', 'country'), 'USER' => array('user', 'zip', 'town', 'fk_country'),
+			'WAREHOUSE' => array('entrepot', 'zip', 'town', 'fk_pays'), 'DON' => array('don', 'zip', 'town', 'fk_country'), 'RESOURCE' => array('resource', 'zip', 'town', 'fk_country'), 'BANKACCOUNT' => array('bank_account', 'owner_zip', 'owner_town', 'owner_country_id'),
+		);
+		if (!isModEnabled('nscodepostaux') || !getDolGlobalInt('NSCODEPOSTAUX_RECORDS') || !preg_match('/^([A-Z]+)_(CREATE|MODIFY)$/', $action, $reg) || !isset($targets[$reg[1]]) || empty($object->id)) {
 			return 0;
 		}
-		list($table, $country) = $targets[$reg[1]];
-		$resql = $this->db->query("SELECT zip, town, ".$country." as country_id FROM ".$this->db->prefix().$table." WHERE rowid = ".((int) $object->id));
+		list($table, $zip, $column, $country) = $targets[$reg[1]];
+		$resql = $this->db->query("SELECT ".$zip." as zip, ".$column." as town, ".$country." as country_id FROM ".$this->db->prefix().$table." WHERE rowid = ".((int) $object->id));
 		$obj = $resql ? $this->db->fetch_object($resql) : null;
 		if (!$obj || trim((string) $obj->town) === '') {
 			return 0;
@@ -71,11 +74,11 @@ class InterfaceNscodepostauxTriggers extends DolibarrTriggers
 		if ($town === '' || $town === (string) $obj->town) {
 			return 0;
 		}
-		if (!$this->db->query("UPDATE ".$this->db->prefix().$table." SET town = '".$this->db->escape($town)."' WHERE rowid = ".((int) $object->id))) {
+		if (!$this->db->query("UPDATE ".$this->db->prefix().$table." SET ".$column." = '".$this->db->escape($town)."' WHERE rowid = ".((int) $object->id))) {
 			$this->errors[] = $this->db->lasterror();
 			return -1;
 		}
-		$object->town = $town;
+		$object->$column = $town;
 
 		return 1;
 	}
