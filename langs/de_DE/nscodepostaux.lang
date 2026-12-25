@@ -1,0 +1,81 @@
+# Copyright (C) 2026 Nicolas Silobre <contact@ns-info.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ModuleNscodepostauxName = Postleitzahlen
+ModuleNscodepostauxDesc = Füllt und aktualisiert das Postleitzahlen-Wörterbuch von Dolibarr: Euroraum und Schweiz
+NscodepostauxDescription = Füllt und aktualisiert das Postleitzahlen-Wörterbuch von Dolibarr: Euroraum und Schweiz
+NscodepostauxSetup = Postleitzahlen - Einstellungen
+NscodepostauxAbout = Postleitzahlen - Über
+NscodepostauxArea = Postleitzahlen
+Permission13653101 = Postleitzahlen aktualisieren
+NsCodePostauxImport = Aktualisierung der Postleitzahlen
+Settings = Einstellungen
+CpSetupEntry = Automatische Eingabe
+CpSetupFormat = Schreibweise der Orte
+CpIntro = Haken Sie die gewünschten Länder an und aktualisieren Sie sie. Vorhandene Einträge werden ergänzt und korrigiert; Einträge, die die Quelle nicht kennt, bleiben erhalten.
+CpUpdate = Angehakte Länder aktualisieren
+CpWorking = Wird heruntergeladen und aktualisiert…
+CpCount = Postleitzahlen
+CpLast = Letzte Aktualisierung
+CpResult = %s hinzugefügt, %s aktualisiert, %s Dubletten deaktiviert
+CpAlready = Bereits in Dolibarr
+CpCountryOff = (Land in Dolibarr deaktiviert)
+CpRemove = Postleitzahlen entfernen
+CpRemoveAsk = Alle Postleitzahlen dieses Landes entfernen: %s? Auch von Hand hinzugefügte werden entfernt. Gespeicherte Adressen ändern sich nicht.
+CpRemoved = %s Postleitzahlen entfernt.
+CpNotUsed = Dolibarr verwendet dieses Wörterbuch nicht: Schalten Sie die automatische Eingabe in den Einstellungen ein.
+CpTry = Automatische Eingabe testen
+CpTryHelp = Geben Sie eine Postleitzahl oder einen Ort ein und wählen Sie aus der Liste: Das andere Feld wird ausgefüllt.
+CpFile = Ohne Internet aktualisieren
+CpFileHelp = Hat Ihr Server keinen Internetzugang, laden Sie die Länderdatei von geonames.org und legen Sie sie hier ab.
+CpFileDrop = Legen Sie eine .zip-, .txt- oder .json-Datei ab oder klicken Sie, um sie auszuwählen
+CpLicence = Quellen: geo.api.gouv.fr für Frankreich (Licence Ouverte); GeoNames, geonames.org, für die anderen Länder (CC BY 4.0). Griechenland wird nicht veröffentlicht. Irland, Malta und Niederlande: nur der Anfang der Postleitzahl.
+CpErrorCountry = Dieses Land ist nicht verfügbar.
+CpErrorDownload = Herunterladen von %s nicht möglich. Versuchen Sie es erneut oder legen Sie die Länderdatei ab.
+CpErrorFile = Datei nicht erkannt: %s
+CpErrorAnswer = Der Server hat nicht geantwortet. Versuchen Sie es erneut.
+CpSource = Quelle
+CpRead = Gelesene Zeilen
+CpAdded = Hinzugefügt
+CpUpdated = Aktualisiert
+CpDisabled = Deaktivierte Dubletten
+MAIN_USE_ZIPTOWN_DICTIONNARY = Automatische Eingabe mit diesem Wörterbuch
+MAIN_USE_ZIPTOWN_DICTIONNARYTooltip = Ein: Dolibarr schlägt Orte und Postleitzahlen aus dem Wörterbuch vor. Aus: nur die der gespeicherten Partner.
+NSCODEPOSTAUX_RECORDS = Orte beim Speichern vereinheitlichen
+NSCODEPOSTAUX_RECORDSTooltip = Bei jedem Speichern eines Partners, Kontakts, Mitglieds oder Benutzers erhält der Ort die hier gewählte Schreibweise.
+NSCODEPOSTAUX_CASE = Groß- und Kleinschreibung
+NSCODEPOSTAUX_CASETooltip = Das Wörterbuch übernimmt die neue Schreibweise bei der nächsten Aktualisierung.
+NSCODEPOSTAUX_SEPARATOR = Trennzeichen zwischen Wörtern
+NSCODEPOSTAUX_SEPARATORTooltip = Der Bindestrich gilt für Frankreich und Monaco; nach einem Artikel bleibt das Leerzeichen, wie in Le Havre.
+NSCODEPOSTAUX_APOSTROPHE = Apostroph
+NSCODEPOSTAUX_APOSTROPHETooltip = Für Namen wie L'Isle-Adam. Die französische Postnorm verlangt ein Leerzeichen.
+NSCODEPOSTAUX_SAINT = Saint und Sainte
+NSCODEPOSTAUX_SAINTTooltip = Schreibt diese Wörter immer aus oder immer abgekürzt.
+NSCODEPOSTAUX_NOACCENT = Akzente entfernen
+NSCODEPOSTAUX_NOACCENTTooltip = Zusammen mit Großbuchstaben und Leerzeichen ergibt dies die französische Postnorm.
+CpAsSource = Unverändert
+CpCaseSource = Unverändert: Saint-Rémy-sur-Avre
+CpCaseUpper = Alles groß: SAINT-RÉMY-SUR-AVRE
+CpCaseWords = Erster Buchstabe jedes Wortes: Saint-Rémy-sur-Avre
+CpCaseFirst = Nur erster Buchstabe: Saint-rémy-sur-avre
+CpCaseLower = Alles klein: saint-rémy-sur-avre
+CpSeparatorHyphen = Bindestrich: Saint-Louis
+CpSeparatorSpace = Leerzeichen: Saint Louis
+CpApostropheStraight = Gerade: L'Isle
+CpApostropheCurly = Typografisch: L’Isle
+CpApostropheSpace = Leerzeichen: L Isle
+CpSaintLong = Ausgeschrieben: Saint, Sainte
+CpSaintShort = Abgekürzt: St, Ste
+CpPreview = Vorschau

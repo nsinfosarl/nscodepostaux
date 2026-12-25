@@ -1,0 +1,81 @@
+# Copyright (C) 2026 Nicolas Silobre <contact@ns-info.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ModuleNscodepostauxName = Postal codes
+ModuleNscodepostauxDesc = Fills and updates the postal code dictionary of Dolibarr: euro area and Switzerland
+NscodepostauxDescription = Fills and updates the postal code dictionary of Dolibarr: euro area and Switzerland
+NscodepostauxSetup = Postal codes - Settings
+NscodepostauxAbout = Postal codes - About
+NscodepostauxArea = Postal codes
+Permission13653101 = Update the postal codes
+NsCodePostauxImport = Postal code update
+Settings = Settings
+CpSetupEntry = Automatic entry
+CpSetupFormat = Presentation of towns
+CpIntro = Tick the countries you want, then update them. Codes already in Dolibarr are completed and corrected; those unknown to the source are kept.
+CpUpdate = Update the ticked countries
+CpWorking = Downloading and updating…
+CpCount = Postal codes
+CpLast = Last update
+CpResult = %s added, %s updated, %s duplicates disabled
+CpAlready = Already in Dolibarr
+CpCountryOff = (country disabled in Dolibarr)
+CpRemove = Remove the postal codes
+CpRemoveAsk = Remove all postal codes of this country: %s? Those added by hand are removed too. Saved addresses do not change.
+CpRemoved = %s postal codes removed.
+CpNotUsed = Dolibarr does not use this dictionary: turn on automatic entry in the settings.
+CpTry = Try automatic entry
+CpTryHelp = Type a postal code or a town, then choose from the list: the other field fills in.
+CpFile = Update without Internet
+CpFileHelp = If your server has no Internet access, download the country file from geonames.org, then drop it here.
+CpFileDrop = Drop a .zip, .txt or .json file, or click to choose it
+CpLicence = Sources: geo.api.gouv.fr for France (Licence Ouverte); GeoNames, geonames.org, for the other countries (CC BY 4.0). Greece is not published. Ireland, Malta and the Netherlands: beginning of the postal code only.
+CpErrorCountry = This country is not available.
+CpErrorDownload = Cannot download from %s. Try again, or drop the country file.
+CpErrorFile = File not recognised: %s
+CpErrorAnswer = The server did not answer. Try again.
+CpSource = Source
+CpRead = Lines read
+CpAdded = Added
+CpUpdated = Updated
+CpDisabled = Duplicates disabled
+MAIN_USE_ZIPTOWN_DICTIONNARY = Automatic entry with this dictionary
+MAIN_USE_ZIPTOWN_DICTIONNARYTooltip = On: Dolibarr suggests the towns and postal codes of the dictionary. Off: only those of saved third parties.
+NSCODEPOSTAUX_RECORDS = Format towns when saved
+NSCODEPOSTAUX_RECORDSTooltip = Each time a third party, contact, member or user is saved, the town takes the presentation chosen here.
+NSCODEPOSTAUX_CASE = Upper and lower case
+NSCODEPOSTAUX_CASETooltip = The dictionary takes the new presentation at its next update.
+NSCODEPOSTAUX_SEPARATOR = Separator between words
+NSCODEPOSTAUX_SEPARATORTooltip = The hyphen applies to France and Monaco; the space stays after an article, as in Le Havre.
+NSCODEPOSTAUX_APOSTROPHE = Apostrophe
+NSCODEPOSTAUX_APOSTROPHETooltip = For names such as L'Isle-Adam. The French postal standard asks for a space.
+NSCODEPOSTAUX_SAINT = Saint and Sainte
+NSCODEPOSTAUX_SAINTTooltip = Always writes these words in full, or always shortened.
+NSCODEPOSTAUX_NOACCENT = Remove accents
+NSCODEPOSTAUX_NOACCENTTooltip = With upper case and a space as separator, gives the French postal standard presentation.
+CpAsSource = Unchanged
+CpCaseSource = Unchanged: Saint-Rémy-sur-Avre
+CpCaseUpper = All upper case: SAINT-RÉMY-SUR-AVRE
+CpCaseWords = First letter of each word: Saint-Rémy-sur-Avre
+CpCaseFirst = First letter only: Saint-rémy-sur-avre
+CpCaseLower = All lower case: saint-rémy-sur-avre
+CpSeparatorHyphen = Hyphen: Saint-Louis
+CpSeparatorSpace = Space: Saint Louis
+CpApostropheStraight = Straight: L'Isle
+CpApostropheCurly = Curly: L’Isle
+CpApostropheSpace = Space: L Isle
+CpSaintLong = In full: Saint, Sainte
+CpSaintShort = Shortened: St, Ste
+CpPreview = Preview

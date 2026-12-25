@@ -1,0 +1,81 @@
+# Copyright (C) 2026 Nicolas Silobre <contact@ns-info.fr>
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+ModuleNscodepostauxName = Codici postali
+ModuleNscodepostauxDesc = Riempie e aggiorna il dizionario dei codici postali di Dolibarr: zona euro e Svizzera
+NscodepostauxDescription = Riempie e aggiorna il dizionario dei codici postali di Dolibarr: zona euro e Svizzera
+NscodepostauxSetup = Codici postali - Impostazioni
+NscodepostauxAbout = Codici postali - Informazioni
+NscodepostauxArea = Codici postali
+Permission13653101 = Aggiornare i codici postali
+NsCodePostauxImport = Aggiornamento dei codici postali
+Settings = Impostazioni
+CpSetupEntry = Inserimento automatico
+CpSetupFormat = Presentazione delle città
+CpIntro = Spuntate i paesi desiderati e aggiornateli. I codici già presenti in Dolibarr sono completati e corretti; quelli sconosciuti alla fonte sono conservati.
+CpUpdate = Aggiornare i paesi spuntati
+CpWorking = Scaricamento e aggiornamento…
+CpCount = Codici postali
+CpLast = Ultimo aggiornamento
+CpResult = %s aggiunti, %s aggiornati, %s doppioni disattivati
+CpAlready = Già presenti in Dolibarr
+CpCountryOff = (paese disattivato in Dolibarr)
+CpRemove = Rimuovere i codici postali
+CpRemoveAsk = Rimuovere tutti i codici postali di questo paese: %s? Anche quelli aggiunti a mano sono rimossi. Gli indirizzi salvati non cambiano.
+CpRemoved = %s codici postali rimossi.
+CpNotUsed = Dolibarr non usa questo dizionario: attivate l'inserimento automatico nelle impostazioni.
+CpTry = Provare l'inserimento automatico
+CpTryHelp = Digitate un codice postale o una città e scegliete dall'elenco: l'altro campo si compila.
+CpFile = Aggiornare senza Internet
+CpFileHelp = Se il vostro server non ha accesso a Internet, scaricate il file del paese da geonames.org e trascinatelo qui.
+CpFileDrop = Trascinate un file .zip, .txt o .json, o fate clic per sceglierlo
+CpLicence = Fonti: geo.api.gouv.fr per la Francia (Licence Ouverte); GeoNames, geonames.org, per gli altri paesi (CC BY 4.0). La Grecia non è pubblicata. Irlanda, Malta e Paesi Bassi: solo l'inizio del codice postale.
+CpErrorCountry = Questo paese non è disponibile.
+CpErrorDownload = Impossibile scaricare da %s. Riprovate, o trascinate il file del paese.
+CpErrorFile = File non riconosciuto: %s
+CpErrorAnswer = Il server non ha risposto. Riprovate.
+CpSource = Fonte
+CpRead = Righe lette
+CpAdded = Aggiunti
+CpUpdated = Aggiornati
+CpDisabled = Doppioni disattivati
+MAIN_USE_ZIPTOWN_DICTIONNARY = Inserimento automatico con questo dizionario
+MAIN_USE_ZIPTOWN_DICTIONNARYTooltip = Attivato: Dolibarr propone città e codici del dizionario. Disattivato: solo quelli dei soggetti già salvati.
+NSCODEPOSTAUX_RECORDS = Formattare le città al salvataggio
+NSCODEPOSTAUX_RECORDSTooltip = A ogni salvataggio di un soggetto, contatto, membro o utente, la città prende la presentazione scelta qui.
+NSCODEPOSTAUX_CASE = Maiuscole e minuscole
+NSCODEPOSTAUX_CASETooltip = Il dizionario prende la nuova presentazione al prossimo aggiornamento.
+NSCODEPOSTAUX_SEPARATOR = Separatore tra le parole
+NSCODEPOSTAUX_SEPARATORTooltip = Il trattino vale per Francia e Monaco; lo spazio resta dopo un articolo, come in Le Havre.
+NSCODEPOSTAUX_APOSTROPHE = Apostrofo
+NSCODEPOSTAUX_APOSTROPHETooltip = Per nomi come L'Isle-Adam. La norma postale francese chiede uno spazio.
+NSCODEPOSTAUX_SAINT = Saint e Sainte
+NSCODEPOSTAUX_SAINTTooltip = Scrive sempre queste parole per intero, o sempre abbreviate.
+NSCODEPOSTAUX_NOACCENT = Togliere gli accenti
+NSCODEPOSTAUX_NOACCENTTooltip = Con le maiuscole e lo spazio come separatore, dà la presentazione della norma postale francese.
+CpAsSource = Senza modifiche
+CpCaseSource = Senza modifiche: Saint-Rémy-sur-Avre
+CpCaseUpper = Tutto maiuscolo: SAINT-RÉMY-SUR-AVRE
+CpCaseWords = Prima lettera di ogni parola: Saint-Rémy-sur-Avre
+CpCaseFirst = Solo la prima lettera: Saint-rémy-sur-avre
+CpCaseLower = Tutto minuscolo: saint-rémy-sur-avre
+CpSeparatorHyphen = Trattino: Saint-Louis
+CpSeparatorSpace = Spazio: Saint Louis
+CpApostropheStraight = Dritto: L'Isle
+CpApostropheCurly = Curvo: L’Isle
+CpApostropheSpace = Spazio: L Isle
+CpSaintLong = Per intero: Saint, Sainte
+CpSaintShort = Abbreviato: St, Ste
+CpPreview = Anteprima

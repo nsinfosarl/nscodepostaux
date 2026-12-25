@@ -1,0 +1,51 @@
+# Provenance : framework NSINFO (module nsinfo 24.1.3), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+# Seulement les clés utilisées par le module
+ModuleNsinfoName = NSINFO - Framework
+ModuleNsinfoDesc = Framework de funciones para los módulos y el desarrollo NSINFO
+NSINFOAboutDesc1=Este módulo ha sido desarrollado por <b><a href ="https://www.ns-info.fr/" target="_blank">NSINFO SARL</a></b>
+NSINFOAboutDesc2=<br>Documentación de los módulos <b><a href="https://www.ns-info.fr/documentation/" target="_blank">Wiki</a></b><br>Tienda <b><a href="https://store.ns-info.fr" target="_blank" style="color: #5A2D82;">store.ns-info.fr</a></b>
+NSINFOAboutDesc3=<br>Para cualquier pregunta comercial o técnica o un comentario,
+NSINFOAboutDesc4=<br>contáctenos en <b><a href="mailto:contact@ns-info.fr">contact@ns-info.fr</a></b> o
+NSINFOAboutDesc45=<b>nuestro soporte</b>
+NSINFOAboutDesc5=<br><br>Con la participación de Régis Pailhes (<a href="http://adeo-expo.com/" target="_blank">ADEO EXPO</a>)
+NSINFOAboutDescDolistore=Encuentre todos nuestros módulos en el
+NSINFOChangeLog=ChangeLog
+NSINFO_VERSIONMODULE=Mostrar la versión del módulo (si es posible)
+About = Acerca de
+SetDefault=Valor por defecto
+NSINFO_MENUMINIMIZED_SUBMENU=Menú contraído: mostrar las entradas de los menús desplegables (actualizar la página con Ctrl+F5 tras un cambio)
+NSINFO_DropZoneLabel=Suelte sus archivos aquí o haga clic para elegirlos
+NSINFO_DropZoneSending=Enviando…
+NsinfoResetDefault = Restablecer por defecto
+NsinfoResetDefaultConfirm = ¿Restablecer estos ajustes a su valor por defecto?
+NsinfoDefaultsDiffer = %s ajuste(s) distinto(s) del valor por defecto.
+NsinfoResetAllDefaults = Restablecer todo por defecto
+NsinfoCfgTab = Copia de los parámetros
+NsinfoCfgIntro = Guarde los parámetros de este módulo en un archivo JSON para transferirlos a otro Dolibarr y luego importe ese archivo en la otra instalación.
+NsinfoCfgExport = Exportar
+NsinfoCfgImport = Importar
+NsinfoCfgNone = Ningún parámetro guardado para este módulo.
+NsinfoCfgSecret = Parámetro sensible (contraseña, clave, token): no se exporta salvo que se marque la casilla de abajo
+NsinfoCfgWithSecrets = Incluir también contraseñas, claves y tokens (el archivo deberá protegerse)
+NsinfoCfgDrop = Suelte aquí el archivo JSON o haga clic para elegirlo
+NsinfoCfgOrPaste = O pegue el contenido del archivo
+NsinfoCfgInvalid = Archivo no válido: no es una copia de parámetros de un módulo NS INFO.
+NsinfoCfgOtherModule = Este archivo es la copia del módulo «%s» y no de «%s».
+NsinfoCfgImported = %s parámetro(s) importado(s).
+NsinfoCfgSkipped = %s parámetro(s) ignorado(s) (fuera del módulo).
+NsinfoCfgReset = %s parámetro(s) restablecido(s) a cero (ausentes del archivo).
+NsinfoCfgImportHelp = Solo se importan los parámetros cuyo nombre empieza por %s; los ya presentes se reemplazan.
+NsinfoCfgCount = %s parámetro(s) guardado(s) en este módulo, de ellos %s sensible(s) (contraseña, clave, token).
+NsinfoCfgShowDetail = Mostrar el detalle de los parámetros (para elegir los que exportar)
+NsinfoCfgWithData = Incluir los datos del módulo (%s registro(s))
+NsinfoCfgDataImported = %s registro(s) de datos del módulo importado(s).
+NsinfoCfgDataError = Importación cancelada: no se pudieron guardar los datos del módulo (ningún parámetro modificado).
+NsinfoShortcutCapture=Capturar
+NsinfoShortcutPropose=Proponer
+NsinfoShortcutPress=Pulse la combinación deseada (Esc para cancelar)…
+NsinfoShortcutBrowser=%s: combinación usada por el navegador
+NsinfoShortcutSystem=%s: combinación usada por el sistema
+NsinfoShortcutDolibarr=%s: combinación usada por Dolibarr (tecla de acceso)
+NsinfoShortcutTyping=%s: añada Ctrl o Alt; si no, la tecla se escribiría en el campo
+NsinfoShortcutFree=%s: combinación libre, guardada
+NsinfoShortcutNone=No hay ninguna combinación libre que proponer

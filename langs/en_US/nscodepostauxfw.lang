@@ -1,0 +1,51 @@
+# Provenance : framework NSINFO (module nsinfo 24.1.3), repris par framework.py : ne pas modifier ici (modifier nsinfo puis relancer « framework »)
+# Seulement les clés utilisées par le module
+ModuleNsinfoName = NSINFO - Framework
+ModuleNsinfoDesc = Framework of functions for NSINFO modules and development
+NSINFOAboutDesc1=This module was developed by <b><a href ="https://www.ns-info.fr/" target="_blank">NSINFO SARL</a></b>
+NSINFOAboutDesc2=<br>Modules documentation <b><a href="https://www.ns-info.fr/documentation/" target="_blank">Wiki</a></b><br>Shop <b><a href="https://store.ns-info.fr" target="_blank" style="color: #5A2D82;">store.ns-info.fr</a></b>
+NSINFOAboutDesc3=<br>For any commercial or technical question or feedback,
+NSINFOAboutDesc4=<br>Contact us at <b><a href="mailto:contact@ns-info.fr">contact@ns-info.fr</a></b> or
+NSINFOAboutDesc45=<b>our support</b>
+NSINFOAboutDesc5=<br><br>With the participation of Régis Pailhes (<a href="http://adeo-expo.com/" target="_blank">ADEO EXPO</a>)
+NSINFOAboutDescDolistore=Find all our modules on the
+NSINFOChangeLog=ChangeLog
+NSINFO_VERSIONMODULE=Show the module version (if possible)
+About = About
+SetDefault=Default value
+NSINFO_MENUMINIMIZED_SUBMENU=Collapsed menu: show the entries of the drop-down menus (refresh the page with Ctrl+F5 after a change)
+NSINFO_DropZoneLabel=Drop your files here or click to choose them
+NSINFO_DropZoneSending=Uploading…
+NsinfoResetDefault = Reset to default
+NsinfoResetDefaultConfirm = Reset these settings to their default value?
+NsinfoDefaultsDiffer = %s setting(s) differ from the default value.
+NsinfoResetAllDefaults = Reset all to default
+NsinfoCfgTab = Settings backup
+NsinfoCfgIntro = Save the settings of this module in a JSON file to transfer them to another Dolibarr, then import this file on the other installation.
+NsinfoCfgExport = Export
+NsinfoCfgImport = Import
+NsinfoCfgNone = No setting saved for this module.
+NsinfoCfgSecret = Sensitive setting (password, key, token): not exported unless the box below is ticked
+NsinfoCfgWithSecrets = Also include passwords, keys and tokens (the file must be protected)
+NsinfoCfgDrop = Drop the JSON file here or click to choose it
+NsinfoCfgOrPaste = Or paste the content of the file
+NsinfoCfgInvalid = Invalid file: it is not a settings backup of a NS INFO module.
+NsinfoCfgOtherModule = This file is the backup of the module "%s" and not of "%s".
+NsinfoCfgImported = %s setting(s) imported.
+NsinfoCfgSkipped = %s setting(s) ignored (outside the module).
+NsinfoCfgReset = %s setting(s) reset to zero (not in the file).
+NsinfoCfgImportHelp = Only the settings whose name starts with %s are imported; the ones already present are replaced and the ones that are not in the file are reset to zero.
+NsinfoCfgCount = %s setting(s) saved in this module, including %s sensitive (password, key, token).
+NsinfoCfgShowDetail = Show the detail of the settings (to choose the ones to export)
+NsinfoCfgWithData = Include the module data (%s record(s))
+NsinfoCfgDataImported = %s module data record(s) imported.
+NsinfoCfgDataError = Import cancelled: the module data could not be saved (no setting changed).
+NsinfoShortcutCapture=Capture
+NsinfoShortcutPropose=Suggest
+NsinfoShortcutPress=Press the key combination (Esc to cancel)…
+NsinfoShortcutBrowser=%s: combination used by the browser
+NsinfoShortcutSystem=%s: combination used by the system
+NsinfoShortcutDolibarr=%s: combination used by Dolibarr (access key)
+NsinfoShortcutTyping=%s: add Ctrl or Alt, otherwise the key would be typed in the field
+NsinfoShortcutFree=%s: free combination, saved
+NsinfoShortcutNone=No free combination to suggest
