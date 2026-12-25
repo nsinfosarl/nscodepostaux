@@ -21,7 +21,7 @@
 - Support & Assistance : [Forum dolibarr.fr](https://dolibarr.fr) / Par mail à contact@ns-info.fr
 - Support déclaration : [Ticket](https://support.ns-info.fr/)
 - Documentation : [Wiki](https://www.ns-info.fr/)
-- D'autres modules développés par NSINFO disponibles sur [Dolistore.com](https://www.dolistore.com/index.php?controller=search&orderby=position&orderway=desc&tag=&website=marketplace&search_query=NSINFO)
+- Téléchargement (module gratuit) : [GitHub](https://github.com/nsinfosarl/nscodepostaux)
 
 ## Fonctionnalités
 
@@ -32,7 +32,7 @@ Remplit et met à jour le dictionnaire des codes postaux de Dolibarr, sans aucun
 - Mise à jour en ligne, ou en déposant le fichier du pays
 - Saisie automatique : le code postal donne la ville, et la ville donne le code postal
 - Présentation des villes : majuscules, séparateur, apostrophe, Saint ou St, accents
-- Présentation appliquée aux tiers, contacts, adhérents et utilisateurs enregistrés
+- Présentation appliquée aussi aux fiches déjà enregistrées (tiers, contacts, adhérents, utilisateurs, entrepôts, dons, ressources, comptes bancaires)
 
 Données : Licence Ouverte (France) et [GeoNames](https://www.geonames.org), licence CC BY 4.0.
 
